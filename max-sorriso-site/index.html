@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,7 +10,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
 <style>
 /* =====================================================
@@ -155,9 +156,10 @@ p { margin: 0; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--petrol-deep);
-  border-bottom: 1px solid transparent;
-  transition: background .35s ease, border-color .35s ease, color .35s ease;
+  background: linear-gradient(135deg, #051620 0%, #0d3e50 55%, #0a2e3c 100%);
+  border-bottom: 1px solid rgba(201, 168, 106, 0.22);
+  box-shadow: 0 2px 32px rgba(0,0,0,0.45), inset 0 -1px 0 rgba(201, 168, 106, 0.10);
+  transition: background .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease;
   color: #fff;
 }
 .nav .logo { color: #fff; }
@@ -443,6 +445,185 @@ p { margin: 0; }
   to { transform: translateX(-50%); }
 }
 
+/* Hero — orbs animados */
+@keyframes orb-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
+  33%       { transform: translate(26px, -20px) scale(1.07); opacity: 0.82; }
+  66%       { transform: translate(-16px, 14px) scale(0.93); opacity: 1; }
+}
+@keyframes orb-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(-34px, 24px) scale(1.10); }
+}
+@keyframes orb-float-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(20px, -28px) scale(0.91); }
+  80%       { transform: translate(-10px, 10px) scale(1.06); }
+}
+.hero__bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(70px);
+}
+.hero__bg-orb--1 {
+  top: -12%; right: -6%;
+  width: 52vw; height: 52vw;
+  max-width: 680px; max-height: 680px;
+  background: radial-gradient(circle, rgba(201,168,106,0.24) 0%, transparent 65%);
+  animation: orb-float-1 14s ease-in-out infinite;
+}
+.hero__bg-orb--2 {
+  bottom: -18%; left: -6%;
+  width: 44vw; height: 44vw;
+  max-width: 560px; max-height: 560px;
+  background: radial-gradient(circle, rgba(77,160,170,0.20) 0%, transparent 60%);
+  animation: orb-float-2 17s ease-in-out infinite;
+}
+.hero__bg-orb--3 {
+  top: 28%; left: 26%;
+  width: 28vw; height: 28vw;
+  max-width: 380px; max-height: 380px;
+  background: radial-gradient(circle, rgba(94,132,114,0.18) 0%, transparent 55%);
+  animation: orb-float-3 21s ease-in-out infinite;
+}
+
+/* Hero — background paths (estilo 21st.dev Background Paths) */
+.hero__paths {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.06;
+}
+.hero__paths svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+
+/* ===== Etheral Shadow — Seção Tratamentos (Light Premium) ===== */
+.section.services {
+  background: #F9F9F6;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  border-radius: 0;
+}
+.services .section__head {
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 2;
+}
+.services .section__head h2 { color: #0E2A26; }
+.services .section__head .eyebrow { color: rgba(14, 42, 38, 0.72); }
+.services .section__sub { color: #4a4a4a; }
+.services .services__grid {
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Cards premium claros */
+.services .service {
+  background: #ffffff;
+  border-color: rgba(14, 42, 38, 0.08);
+  box-shadow: 0 2px 16px rgba(14, 42, 38, 0.04);
+}
+.services .service:hover {
+  background: #ffffff;
+  border-color: rgba(201, 168, 106, 0.35);
+  box-shadow: 0 12px 32px rgba(14, 42, 38, 0.10);
+}
+.services .service h3 { color: #0E2A26; }
+.services .service p { color: #5a5a5a; }
+.services .service__icon {
+  background: rgba(201, 168, 106, 0.12);
+  color: var(--gold);
+}
+.services .service__link { color: var(--gold); border-color: rgba(201,168,106,0.45); }
+.services .service__link:hover { color: var(--gold-dark); }
+.services .service--feature {
+  background: rgba(201, 168, 106, 0.06);
+  border-color: rgba(201, 168, 106, 0.30);
+}
+.services .service--feature:hover {
+  background: rgba(201, 168, 106, 0.10);
+  border-color: rgba(201, 168, 106, 0.48);
+}
+
+/* Etheral shadow container — sutil sobre off-white */
+.etheral-shadow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+}
+.etheral-shadow__inner {
+  position: absolute;
+  inset: -100px;
+  filter: url(#etheral-filter) blur(6px);
+}
+.etheral-shadow__color {
+  background-color: rgba(14, 42, 38, 0.18);
+  -webkit-mask-image: url('https://framerusercontent.com/images/ceBGguIpUU8luwByxuQz79t7To.png');
+  mask-image: url('https://framerusercontent.com/images/ceBGguIpUU8luwByxuQz79t7To.png');
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  width: 100%;
+  height: 100%;
+}
+.etheral-shadow__noise {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://framerusercontent.com/images/g0QcWrxr87K0ufOxIUFBakwYA8.png');
+  background-size: 240px;
+  background-repeat: repeat;
+  opacity: 0.10;
+  mix-blend-mode: multiply;
+}
+
+/* Dotted grid benefits */
+.benefits {
+  background-image: radial-gradient(circle, rgba(14,42,46,0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Beam diagonal no CTA final (estilo Beams Background 21st.dev) */
+.cta-final {
+  isolation: isolate;
+}
+.cta-final::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -52deg,
+    transparent,
+    transparent 58px,
+    rgba(201,168,106,0.028) 58px,
+    rgba(201,168,106,0.028) 59px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
 @media (max-width: 860px) {
   .hero__grid { grid-template-columns: 1fr; }
   .hero__media { min-height: 360px; aspect-ratio: 4/4.2; }
@@ -575,9 +756,11 @@ p { margin: 0; }
   line-height: 1;
 }
 .step h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  font-size: 1.65rem;
   margin-bottom: 8px;
   color: var(--petrol);
 }
@@ -830,10 +1013,12 @@ p { margin: 0; }
   margin-bottom: 16px;
 }
 .benefit h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem;
-  font-weight: 500;
-  margin-bottom: 10px;
+  font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin-bottom: 12px;
   color: var(--petrol);
 }
 .benefit p { color: var(--ink-2); font-size: 0.95rem; }
@@ -1131,6 +1316,23 @@ p { margin: 0; }
 
 <!-- ============ HERO ============ -->
 <section class="hero">
+
+  <!-- Background paths SVG (inspirado em Background Paths 21st.dev) -->
+  <div class="hero__paths" aria-hidden="true">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-100,300 C200,100 500,500 800,200 S1100,400 1400,300" stroke="#C9A86A" stroke-width="1.4" fill="none"/>
+      <path d="M-100,460 C200,260 500,660 800,360 S1100,560 1400,460" stroke="#A8C5B5" stroke-width="1.0" fill="none"/>
+      <path d="M-100,140 C300,-60 600,420 900,110 S1200,310 1500,140" stroke="#C9A86A" stroke-width="0.7" fill="none"/>
+      <path d="M0,520 C300,360 600,610 900,420 S1200,210 1600,420" stroke="#4DA0AA" stroke-width="0.8" fill="none"/>
+      <path d="M100,80 C400,-80 700,360 1000,80 S1300,260 1600,80" stroke="#A8C5B5" stroke-width="0.5" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- Orbs animados (inspirado em Background Gradient Animation 21st.dev) -->
+  <div class="hero__bg-orb hero__bg-orb--1" aria-hidden="true"></div>
+  <div class="hero__bg-orb hero__bg-orb--2" aria-hidden="true"></div>
+  <div class="hero__bg-orb hero__bg-orb--3" aria-hidden="true"></div>
+
 <div class="hero__grid">
     <div class="hero__copy">
       <span class="eyebrow"><span class="eyebrow__dot"></span> Odontologia Premium · Franca/SP</span>
@@ -1180,6 +1382,28 @@ p { margin: 0; }
 
 <!-- ============ SERVIÇOS ============ -->
 <section class="section services" id="servicos">
+
+  <!-- SVG filter do Etheral Shadow (portado do componente 21st.dev) -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="etheral-filter" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence result="undulation" numOctaves="2" baseFrequency="0.0005,0.002" seed="0" type="turbulence"/>
+        <feColorMatrix id="etheral-hue" in="undulation" type="hueRotate" values="180"/>
+        <feColorMatrix in="dist" result="circulation" type="matrix" values="4 0 0 0 1  4 0 0 0 1  4 0 0 0 1  1 0 0 0 0"/>
+        <feDisplacementMap in="SourceGraphic" in2="circulation" scale="100" result="dist"/>
+        <feDisplacementMap in="dist" in2="undulation" scale="100" result="output"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Camadas do Etheral Shadow -->
+  <div class="etheral-shadow" aria-hidden="true">
+    <div class="etheral-shadow__inner">
+      <div class="etheral-shadow__color"></div>
+    </div>
+    <div class="etheral-shadow__noise"></div>
+  </div>
+
   <header class="section__head">
     <span class="eyebrow"><span class="eyebrow__dot"></span> Tratamentos</span>
     <h2 class="display display--md">Cuidado completo, do diagnóstico ao acabamento.</h2>
@@ -1698,6 +1922,18 @@ p { margin: 0; }
       m.classList.toggle('is-open');
       burger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     });
+  }
+
+  // Etheral Shadow — animação do SVG hue rotate (port do framer-motion animate)
+  const etherealHue = document.getElementById('etheral-hue');
+  if (etherealHue) {
+    let hue = 0;
+    function animateEthereal() {
+      hue = (hue + 0.45) % 360;
+      etherealHue.setAttribute('values', String(hue));
+      requestAnimationFrame(animateEthereal);
+    }
+    requestAnimationFrame(animateEthereal);
   }
 
   // Reveal on scroll
